@@ -23,6 +23,10 @@ wheels/
 .installed.cfg
 *.egg
 
+# Environment variables
+.env
+.env.local
+
 # Flask
 instance/
 .webassets-cache
