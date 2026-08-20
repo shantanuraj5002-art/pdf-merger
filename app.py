@@ -68,7 +68,7 @@ def allowed_file(filename):
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('index'))
+        return redirect(url_for('dashboard'))
 
     if request.method == 'POST':
         email = request.form.get('email')
@@ -80,7 +80,7 @@ def login():
         if user and user.password and check_password_hash(user.password, password):
             login_user(user, remember=remember)
             flash('Successfully logged in!', 'success')
-            return redirect(url_for('index'))
+            return redirect(url_for('dashboard'))
         else:
             flash('Invalid email or password', 'error')
 
@@ -89,7 +89,7 @@ def login():
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if current_user.is_authenticated:
-        return redirect(url_for('index'))
+        return redirect(url_for('dashboard'))
 
     if request.method == 'POST':
         email = request.form.get('email')
@@ -111,7 +111,7 @@ def signup():
 
         login_user(new_user)
         flash('Account created successfully!', 'success')
-        return redirect(url_for('index'))
+        return redirect(url_for('dashboard'))
 
     return render_template('signup.html')
 
@@ -144,7 +144,7 @@ def google_callback():
 
         login_user(user)
         flash('Successfully logged in with Google!', 'success')
-        return redirect(url_for('index'))
+        return redirect(url_for('dashboard'))
 
     flash('Failed to login with Google', 'error')
     return redirect(url_for('login'))
@@ -165,8 +165,20 @@ def get_user():
     })
 
 @app.route('/')
+def home():
+    return render_template('home.html')
+
+@app.route('/pricing')
+def pricing():
+    return render_template('pricing.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/dashboard')
 @login_required
-def index():
+def dashboard():
     return render_template('index.html')
 
 @app.route('/upload', methods=['POST'])
